@@ -1,0 +1,39 @@
+services:
+  collector:
+    build:
+      context: ./collector
+    image: docker-monitoring/collector:latest
+    container_name: docker-monitoring-collector
+    ports:
+      - "6000:6000"
+    expose:
+      - "6000"
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - collector-data:/data
+    networks:
+      - monitoring-net
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ./dashboard
+    image: docker-monitoring/dashboard:latest
+    container_name: docker-monitoring-dashboard
+    depends_on:
+      - collector
+    ports:
+      - "9090:80"
+    networks:
+      - monitoring-net
+    restart: unless-stopped
+
+networks:
+  monitoring-net:
+    name: monitoring-net
+    driver: bridge
+
+volumes:
+  collector-data:
+    name: collector-data

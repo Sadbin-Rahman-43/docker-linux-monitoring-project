@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Monitoring Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main>
+      <div class="eyebrow">Dockerized Monitoring</div>
+      <h1>Service Monitoring Dashboard</h1>
+      <p class="intro">
+        This NGINX dashboard is the public-facing service. It reaches the
+        metrics collector through the Docker network using the service name
+        <strong>collector</strong>, never a hard-coded container IP.
+      </p>
+
+      <div class="toolbar">
+        <button id="refresh" type="button">Refresh metrics</button>
+        <span id="connection" class="badge">Checking collector...</span>
+      </div>
+
+      <section class="grid" aria-live="polite">
+        <article class="card">
+          <div class="label">Service status</div>
+          <div class="value status">
+            <span id="status-dot" class="dot"></span
+            ><span id="status">Loading</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="label">Collector hostname</div>
+          <div id="hostname" class="value">—</div>
+        </article>
+        <article class="card">
+          <div class="label">Platform</div>
+          <div id="platform" class="value">—</div>
+        </article>
+        <article class="card">
+          <div class="label">Process ID</div>
+          <div id="pid" class="value">—</div>
+        </article>
+        <article class="card">
+          <div class="label">1-minute load</div>
+          <div id="load" class="value">—</div>
+        </article>
+        <article class="card">
+          <div class="label">Last updated UTC</div>
+          <div id="timestamp" class="value">—</div>
+        </article>
+      </section>
+
+      <article class="card" style="margin-top: 16px">
+        <div class="label">Raw /status response</div>
+        <pre id="raw">Waiting for collector response...</pre>
+      </article>
+      <footer>
+        Dashboard: NGINX on port 80 · Collector: Python HTTP service on port
+        6000 · Persistent data: Docker volume mounted at /data
+      </footer>
+    </main>
+
+    <script src="/js/dashboard.js" defer></script>
+  </body>
+</html>

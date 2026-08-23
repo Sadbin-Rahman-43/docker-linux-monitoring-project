@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Application data
+/data/status.json
+
+# Logs
+*.log
+logs/
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Puku
+puku
+.puku/
+.puku.*
+
+# Docker and build artifacts
+*.tar
+*.tar.gz
+.dockerignore-local
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
